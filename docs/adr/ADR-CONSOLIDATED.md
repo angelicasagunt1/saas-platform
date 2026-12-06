@@ -1,6 +1,8 @@
 # ADR-CONSOLIDATED — SaaS Platform
 
-Estado: 14 ADR aprobados conceptualmente. Fuente de verdad para elaborar `constitution.md` bajo SDD y el enfoque inspirado en Karpathy. La aprobación no equivale a validación técnica ni a implementación. Las alternativas, condiciones y validaciones pendientes no constituyen decisiones adicionales.
+**Estado** · Antecedente histórico de los 14 ADR aprobados conceptualmente y de la Constitución SDD.
+
+El contenido que sigue conserva el contexto de aprobación original. Los [ADR individuales aprobados](README.md) son la referencia normativa y el [registro de validaciones técnicas](../technical-validation.md) reúne el estado de las comprobaciones.
 
 ## ADR-001 — Arquitectura general
 

@@ -12,7 +12,9 @@ Rust gestiona conversaciones, prompts, contexto, selección de modelos, costos, 
 
 ## Restricciones
 
-No incorporar LangChain ni frameworks externos de orquestación inicialmente. Usar reglas deterministas cuando basten, modelos económicos para tareas simples y avanzados para tareas complejas. Evitar historiales completos innecesarios. Recordatorios mediante plantillas sin IA cuando no sea necesaria. Aprovechar prompt caching si el proveedor lo permite.
+No incorporar LangChain ni frameworks externos de orquestación inicialmente. Usar reglas deterministas cuando basten, modelos económicos para tareas simples y avanzados para tareas complejas. Evitar historiales completos innecesarios. Aprovechar prompt caching si el proveedor lo permite.
+
+La ejecución de recordatorios debe ser independiente de la IA. Los recordatorios de WhatsApp se envían mediante plantillas aprobadas por Meta. [ADR-008](ADR-008-integracion-whatsapp.md#restricción) · [Constitución, principio IV](../constitution.md#iv-ia-del-producto-según-necesidad-y-con-costos-controlados)
 
 ## Justificación
 

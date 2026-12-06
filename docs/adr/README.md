@@ -1,6 +1,6 @@
 # Registro de decisiones de arquitectura
 
-Las 14 decisiones cuentan con aprobación conceptual. Cada ADR conserva su justificación, las condiciones de adopción y las validaciones pendientes que le corresponden. La aprobación de este registro documenta el diseño acordado. La verificación técnica sigue abierta. [Registro consolidado original](ADR-CONSOLIDATED.md)
+Los 14 ADR individuales aprobados son la referencia normativa de las decisiones de arquitectura. Cada uno conserva su justificación y condiciones de adopción. El consolidado documenta el contexto histórico de aprobación. [Antecedente histórico](ADR-CONSOLIDATED.md) · [Estado de las validaciones técnicas](../technical-validation.md)
 
 - [ADR-001 — Arquitectura general](ADR-001-arquitectura-general.md)
 - [ADR-002 — Arquitectura frontend](ADR-002-arquitectura-frontend.md)

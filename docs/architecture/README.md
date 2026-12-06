@@ -1,6 +1,14 @@
 # Arquitectura de SaaS Platform
 
-El diseño aprobado es un monolito modular asíncrono en un monorepo. La aplicación web estática, la API, los workers y el scheduler forman la topología prevista para el MVP. Las capacidades del framework, la carga y los umbrales operativos siguen sujetos a validación. [Registro de ADR](../adr/README.md)
+## Estado del diseño
+
+| Estado | Alcance |
+| --- | --- |
+| Arquitectura aprobada | Monorepo y monolito modular asíncrono. Los ADR individuales son la referencia normativa para las decisiones y las condiciones de adopción. |
+| Implementación prevista | El MVP contempla un frontend estático, API, workers, scheduler y PostgreSQL en un VPS con backups externos. Las secciones siguientes describen el diseño objetivo. |
+| Capacidades técnicamente verificadas | El repositorio aún no registra evidencia de verificación técnica de la plataforma. El estado de cada comprobación se consulta en el registro de validaciones. |
+
+[Registro de ADR](../adr/README.md) · [Validaciones técnicas](../technical-validation.md)
 
 ## Componentes y comunicación
 
@@ -32,7 +40,7 @@ Moka es la caché local L1 con límites estrictos de memoria. Las claves incluye
 ## Despliegue y escalado
 
 - **Entornos.** Development, Staging y Production. El desarrollo local usa Docker Compose. GitHub Actions, OpenTofu y Ansible cubren la automatización aprobada de CI/CD, aprovisionamiento y despliegue. [ADR-009](../adr/ADR-009-infraestructura-y-despliegue.md)
-- **MVP.** Un VPS de Hetzner Cloud con Debian Stable, Docker y Compose aloja el frontend estático, la API, los workers, el scheduler y PostgreSQL. Caddy gestiona TLS con Let's Encrypt y Cloudflare proporciona DNS, CDN y protección DDoS. pgBackRest realiza backups cifrados en almacenamiento externo compatible con S3. El dimensionamiento de referencia es provisional, con 4 vCPU y 8 GB de RAM. [ADR-009](../adr/ADR-009-infraestructura-y-despliegue.md) · [ADR-011](../adr/ADR-011-seguridad-y-proteccion-de-datos.md)
+- **MVP.** Un VPS de Hetzner Cloud con Debian Stable, Docker y Compose alojará el frontend estático, la API, los workers, el scheduler y PostgreSQL. Caddy gestionará TLS con Let's Encrypt y Cloudflare proporcionará DNS, CDN y protección DDoS. Los backups cifrados se realizarán con pgBackRest en almacenamiento externo compatible con S3. El dimensionamiento de referencia es provisional, con 4 vCPU y 8 GB de RAM. [ADR-009](../adr/ADR-009-infraestructura-y-despliegue.md) · [ADR-011](../adr/ADR-011-seguridad-y-proteccion-de-datos.md)
 - **Evolución.** Las métricas y los requisitos de disponibilidad determinan cuándo separar aplicación y PostgreSQL y cuándo incorporar réplicas, redundancia o failover. La API escala horizontalmente y los workers según la demanda de cada cola. PostgreSQL se optimiza verticalmente antes de distribuirse. Se aplican límites de CPU, RAM y concurrencia para proteger la capacidad compartida entre tenants. [ADR-009](../adr/ADR-009-infraestructura-y-despliegue.md) · [ADR-014](../adr/ADR-014-escalabilidad-y-costos.md)
 
 ## Seguridad, observabilidad y calidad
@@ -43,16 +51,6 @@ La instrumentación parte de OpenTelemetry y logs JSON con Rust Tracing. Correla
 
 La verificación cubre contratos OpenAPI, flujos críticos, aislamiento entre tenants, rendimiento y regresiones de calidad y costo de IA. Las especificaciones incluyen costo operativo junto con rendimiento y seguridad. Las decisiones de escalado se apoyan en costo por tenant, conversación y recordatorio, margen bruto por cliente, capacidad por servidor, latencia p95 y memoria por proceso. [ADR-012](../adr/ADR-012-testing-y-calidad.md) · [ADR-014](../adr/ADR-014-escalabilidad-y-costos.md)
 
-## Validaciones abiertas
-
-| Área | Qué queda por comprobar o decidir |
-| --- | --- |
-| Framework | Madurez, estabilidad, seguridad, modelo de ejecución y compatibilidad con mecanismos criptográficos, caché y herramientas de pruebas. [ADR-001](../adr/ADR-001-arquitectura-general.md) · [ADR-006](../adr/ADR-006-cache-y-sesiones.md) · [ADR-011](../adr/ADR-011-seguridad-y-proteccion-de-datos.md) · [ADR-012](../adr/ADR-012-testing-y-calidad.md) |
-| PostgreSQL y trabajo asíncrono | Integración con RLS y pool de conexiones, ausencia de fugas de contexto, compatibilidad de colas y workflows nativos y comportamiento bajo carga. [ADR-003](../adr/ADR-003-base-de-datos-y-multi-tenancy.md) · [ADR-005](../adr/ADR-005-colas-y-eventos.md) |
-| Identidad | Validar las capacidades nativas y seleccionar el proveedor definitivo. [ADR-004](../adr/ADR-004-autenticacion-y-autorizacion.md) |
-| IA | Seleccionar proveedores y modelos a partir de pruebas de calidad, velocidad y costo. [ADR-007](../adr/ADR-007-arquitectura-de-ia.md) |
-| WhatsApp | Aprobación de Meta, requisitos como proveedor tecnológico, incorporación de clientes y gestión de facturación. [ADR-008](../adr/ADR-008-integracion-whatsapp.md) |
-| Operación y cumplimiento | Dimensionamiento y carga, latencia respecto de mercados objetivo, disponibilidad, requisitos regulatorios por mercado y umbrales de rendimiento, capacidad y costo. [ADR-009](../adr/ADR-009-infraestructura-y-despliegue.md) · [ADR-011](../adr/ADR-011-seguridad-y-proteccion-de-datos.md) · [ADR-012](../adr/ADR-012-testing-y-calidad.md) · [ADR-014](../adr/ADR-014-escalabilidad-y-costos.md) |
-| SDD | Compatibilidad de GitHub Spec Kit con el flujo acordado. [ADR-013](../adr/ADR-013-sdd-y-agentes.md) |
+## Secuencia prevista
 
 La secuencia acordada después de la formalización documental es configurar Spec Kit, realizar un spike técnico de Laravel for Rust, inicializar el stack y elaborar las especificaciones funcionales previas a la implementación del MVP. [Estado de validación original](../adr/ADR-CONSOLIDATED.md#estado-de-validación)
